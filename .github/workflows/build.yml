@@ -70,6 +70,34 @@ jobs:
             target_cfg: |
               CONFIG_TARGET_mediatek=y
               CONFIG_TARGET_mediatek_filogic=y
+          - sdk_release: snapshots
+            sdk_target: ath79/generic
+            arch: mips_24kc
+            pkg_type: APK
+            target_cfg: |
+              CONFIG_TARGET_ath79=y
+              CONFIG_TARGET_ath79_generic=y
+          - sdk_release: snapshots
+            sdk_target: ramips/mt7621
+            arch: mipsel_24kc
+            pkg_type: APK
+            target_cfg: |
+              CONFIG_TARGET_ramips=y
+              CONFIG_TARGET_ramips_mt7621=y
+          - sdk_release: snapshots
+            sdk_target: bcm27xx/bcm2711
+            arch: aarch64_cortex-a72
+            pkg_type: APK
+            target_cfg: |
+              CONFIG_TARGET_bcm27xx=y
+              CONFIG_TARGET_bcm27xx_bcm2711=y
+          - sdk_release: snapshots
+            sdk_target: sunxi/cortexa7
+            arch: arm_cortex-a7_neon-vfpv4
+            pkg_type: APK
+            target_cfg: |
+              CONFIG_TARGET_sunxi=y
+              CONFIG_TARGET_sunxi_cortexa7=y
           # 正式版 SDK 产出 ipk（opkg 设备）
           - sdk_release: '24.10.2'
             sdk_target: x86/64
@@ -108,7 +136,7 @@ jobs:
               CONFIG_TARGET_bcm27xx_bcm2711=y
           - sdk_release: '24.10.2'
             sdk_target: sunxi/cortexa7
-            arch: arm_cortex-a7
+            arch: arm_cortex-a7_neon-vfpv4
             pkg_type: IPK
             target_cfg: |
               CONFIG_TARGET_sunxi=y
