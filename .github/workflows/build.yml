@@ -139,7 +139,12 @@ jobs:
       - name: Resolve SDK download URL
         id: sdk
         run: |
-          BASE="https://downloads.openwrt.org/${{ matrix.sdk_release }}/targets/${{ matrix.sdk_target }}"
+          # snapshots 位于 /snapshots/，正式版位于 /releases/<版本>/
+          if [ "${{ matrix.sdk_release }}" = "snapshots" ]; then
+            BASE="https://downloads.openwrt.org/snapshots/targets/${{ matrix.sdk_target }}"
+          else
+            BASE="https://downloads.openwrt.org/releases/${{ matrix.sdk_release }}/targets/${{ matrix.sdk_target }}"
+          fi
           FILE=$(curl -fsSL "$BASE/" | grep -oE 'openwrt-sdk-[A-Za-z0-9._-]+\.tar\.zst' | head -1)
           if [ -z "$FILE" ]; then
             echo "无法在 $BASE 找到 SDK（release/target 是否存在？）"
